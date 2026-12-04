@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Tasks List{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Tasks List</h1>
+    <a href="{{ path('app_tasks_add') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Add Task
+    </a>
+</div>
+
+<div class="card card-premium p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Task Name</th>
+                    <th>Project</th>
+                    <th>Fee</th>
+                    <th>Tool</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+                <tr>
+                    <td>{{ task.id }}</td>
+                    <td class="fw-semibold">{{ task.nomTask }}</td>
+                    <td>{{ task.projetDev ? task.projetDev.nomProjet : '' }}</td>
+                    <td>{{ task.honoraire }} DT</td>
+                    <td><span class="badge bg-secondary">{{ task.outil }}</span></td>
+                    <td>{{ task.nbreJours }}</td>
+                    <td>
+                        {% if task.statut == 'Terminé' %}
+                            <span class="badge bg-success">{{ task.statut }}</span>
+                        {% elseif task.statut == 'En cours' %}
+                            <span class="badge bg-info text-dark">{{ task.statut }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ task.statut }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ path('app_tasks_show', {'id': task.id}) }}" class="btn btn-sm btn-outline-info">Show</a>
+                        <a href="{{ path('app_tasks_edit', {'id': task.id}) }}" class="btn btn-sm btn-outline-warning">Edit</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">No tasks found.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

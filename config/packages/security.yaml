@@ -1,0 +1,34 @@
+security:
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+            custom_authenticators:
+                - App\Security\LoginFormAuthenticator
+            logout:
+                path: app_logout
+                target: /login
+
+    access_control:
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/home, roles: ROLE_USER }
+        # Require login (ROLE_USER) to create, edit, or delete projects and tasks
+        - { path: ^/projet/addE, roles: ROLE_USER }
+        - { path: ^/projet/editAll, roles: ROLE_USER }
+        - { path: ^/projet/delete, roles: ROLE_USER }
+        - { path: ^/tasks/ajouter, roles: ROLE_USER }
+        - { path: ^/tasks/edit, roles: ROLE_USER }
+        - { path: ^/login, roles: PUBLIC_ACCESS }

@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Task Form{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-premium p-4">
+            <h1 class="h3 mb-4">Task Form</h1>
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.nomTask, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.nomTask, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.nomTask) }}
+                </div>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        {{ form_label(form.honoraire, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                        {{ form_widget(form.honoraire, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.honoraire) }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.nbreJours, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                        {{ form_widget(form.nbreJours, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.nbreJours) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.statut, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                        {{ form_widget(form.statut, {'attr': {'class': 'form-select'}}) }}
+                        {{ form_errors(form.statut) }}
+                    </div>
+                </div>
+                <div class="mb-4">
+                    {{ form_label(form.projetDev, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.projetDev, {'attr': {'class': 'form-select'}}) }}
+                    {{ form_errors(form.projetDev) }}
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="{{ path('app_tasks_list') }}" class="btn btn-outline-secondary">Back</a>
+                    {{ form_widget(form.save, {'attr': {'class': 'btn btn-primary px-4'}}) }}
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Project Details{% endblock %}
+
+{% block body %}
+<h1>Project Details</h1>
+
+<div class="card p-4 mb-4">
+    <p><strong>ID:</strong> {{ projet.id }}</p>
+    <p><strong>Project Name:</strong> {{ projet.nomProjet }}</p>
+    <p><strong>Created At:</strong> {{ projet.createdAt ? projet.createdAt|date('d/m/Y') : '' }}</p>
+    <p><strong>Duration:</strong> {{ projet.duree }} days</p>
+    <p><strong>Description:</strong> {{ projet.description }}</p>
+    <p><strong>Total Cost:</strong> {{ projet.coutTotal|number_format(2, '.', ' ') }} DT</p>
+
+    {% if projet.image %}
+        <p><strong>Image:</strong><br>
+            <img src="{{ asset(projet.image) }}" alt="{{ projet.nomProjet }}" width="200">
+        </p>
+    {% endif %}
+
+    {% set pct = projet.pourcentageTermine %}
+    <p><strong>Completed Tasks Progress ({{ pct }}%):</strong></p>
+    <div class="progress mb-3" style="height: 22px;">
+        <div class="progress-bar bg-success" role="progressbar" style="width: {{ pct }}%;">{{ pct }}%</div>
+    </div>
+</div>
+
+<h3>Associated Tasks</h3>
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Fee</th>
+            <th>Tool</th>
+            <th>Number of Days</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for task in projet.tasks %}
+        <tr>
+            <td>{{ task.nomTask }}</td>
+            <td>{{ task.honoraire }} DT</td>
+            <td>{{ task.outil }}</td>
+            <td>{{ task.nbreJours }}</td>
+            <td>{{ task.statut }}</td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5">No tasks for this project.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_projet_list') }}" class="btn btn-secondary">Back to list</a>
+{% endblock %}

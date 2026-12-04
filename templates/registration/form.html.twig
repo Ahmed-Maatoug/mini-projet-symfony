@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Register{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card card-premium p-4">
+            <h1 class="h3 mb-4 text-center">Register</h1>
+
+            {% if error is defined and error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            {{ form_start(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.email, 'Email:', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'example@email.com'}}) }}
+                    {{ form_errors(form.email) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.password, 'Password:', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.password) }}
+                </div>
+                <div class="mb-4">
+                    {{ form_label(form.plainPassword, 'Confirm Password:', {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.plainPassword, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.plainPassword) }}
+                </div>
+                <div class="d-grid">
+                    {{ form_widget(form.Register, {'attr': {'class': 'btn btn-primary w-100'}}) }}
+                </div>
+            {{ form_end(form) }}
+
+            <div class="text-center mt-3">
+                <span class="text-muted small">Already have an account?</span>
+                <a href="{{ path('app_login') }}" class="small fw-semibold">Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

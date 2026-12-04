@@ -1,0 +1,94 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Projects List{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Projects List</h1>
+    <a href="{{ path('app_projet_addE') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>Add Project
+    </a>
+</div>
+
+<div class="card card-premium p-3 mb-4">
+    <form method="get" action="{{ path('app_projet_list') }}" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold text-muted">Project Name</label>
+            <input type="text" name="nom" value="{{ nom ?? '' }}" class="form-control" placeholder="Ex: Website, App...">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold text-muted">Max Duration (days)</label>
+            <input type="number" name="dureeMax" value="{{ dureeMax ?? '' }}" class="form-control" placeholder="Ex: 30">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small fw-semibold text-muted">Tool Used</label>
+            <input type="text" name="outil" value="{{ outil ?? '' }}" class="form-control" placeholder="Ex: PHP, React...">
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-dark w-100">Filter</button>
+            <a href="{{ path('app_projet_list') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+</div>
+
+<div class="card card-premium p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Project Name</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Total Cost</th>
+                    <th>Progress</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for projet in projets %}
+                <tr>
+                    <td>{{ projet.id }}</td>
+                    <td>
+                        {% if projet.image %}
+                            <img src="{{ asset(projet.image) }}" alt="{{ projet.nomProjet }}" width="55" height="55" class="rounded object-fit-cover border">
+                        {% else %}
+                            <span class="badge bg-secondary">None</span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-semibold">{{ projet.nomProjet }}</td>
+                    <td>{{ projet.createdAt ? projet.createdAt|date('d/m/Y') : '' }}</td>
+                    <td>{{ projet.duree }} d</td>
+                    <td>
+                        <span class="badge bg-success fs-6">{{ projet.coutTotal|number_format(2, '.', ' ') }} DT</span>
+                    </td>
+                    <td style="min-width: 150px;">
+                        {% set pct = projet.pourcentageTermine %}
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar {% if pct == 100 %}bg-success{% elseif pct >= 50 %}bg-info{% else %}bg-warning{% endif %}"
+                                 role="progressbar"
+                                 style="width: {{ pct }}%;"
+                                 aria-valuenow="{{ pct }}"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                                {{ pct }}%
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ path('app_projet_show', {'id': projet.id}) }}" class="btn btn-sm btn-outline-info">Show</a>
+                        <a href="{{ path('app_projet_editAll', {'id': projet.id}) }}" class="btn btn-sm btn-outline-warning">Edit</a>
+                        <a href="{{ path('app_projet_delete', {'id': projet.id}) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this project?');">Delete</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">No projects found.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

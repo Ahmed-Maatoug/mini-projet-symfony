@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Statistics{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Global Statistics</h1>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="card card-premium p-4 text-center">
+            <div class="text-muted small text-uppercase fw-bold mb-1">Total Projects</div>
+            <div class="display-5 fw-bold text-primary">{{ totalProjets }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-premium p-4 text-center">
+            <div class="text-muted small text-uppercase fw-bold mb-1">Global Budget</div>
+            <div class="display-5 fw-bold text-success">{{ budgetGlobal|number_format(2, '.', ' ') }} <span class="fs-5">DT</span></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-premium p-4 text-center">
+            <div class="text-muted small text-uppercase fw-bold mb-1">Completed Tasks</div>
+            <div class="display-5 fw-bold text-info">{{ tachesTerminees }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-premium p-4">
+    <h2 class="h5 fw-bold mb-4">Most Used Tools Across All Tasks</h2>
+    <div style="max-height: 400px;">
+        <canvas id="outilsChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+    const labels = {{ outilsStats|map(item => item.outil)|json_encode|raw }};
+    const data = {{ outilsStats|map(item => item.total)|json_encode|raw }};
+
+    const ctx = document.getElementById('outilsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Number of Tasks',
+                data: data,
+                backgroundColor: [
+                    'rgba(37, 99, 235, 0.75)',
+                    'rgba(16, 185, 129, 0.75)',
+                    'rgba(245, 158, 11, 0.75)',
+                    'rgba(239, 68, 68, 0.75)',
+                    'rgba(139, 92, 246, 0.75)'
+                ],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

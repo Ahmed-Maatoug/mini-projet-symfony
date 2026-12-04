@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello SecurityController!{% endblock %}
+
+{% block body %}
+<h1>Detail</h1>
+<h3>{{ user.email }}</h3>
+<a href="{{ path('app_login') }}" class="btn btn-primary mt-3">Se connecter</a>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - {{ titre_action }}{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-premium p-4">
+            <h1 class="h3 mb-4">{{ titre_action }}</h1>
+            {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+                {{ form_errors(form) }}
+                <div class="mb-3">
+                    {{ form_label(form.nomProjet, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.nomProjet, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.nomProjet) }}
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.created_At, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                        {{ form_widget(form.created_At, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.created_At) }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(form.duree, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                        {{ form_widget(form.duree, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.duree) }}
+                    </div>
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.outil, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.outil, {'attr': {'class': 'form-select'}}) }}
+                    {{ form_errors(form.outil) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_label(form.description, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 3}}) }}
+                    {{ form_errors(form.description) }}
+                </div>
+                <div class="mb-4">
+                    {{ form_label(form.image, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                    {% if projet is defined and projet.image %}
+                        <div class="mb-2">
+                            <img src="{{ asset(projet.image) }}" alt="{{ projet.nomProjet }}" width="100" class="rounded border">
+                            <span class="text-muted small ms-2">Current image</span>
+                        </div>
+                    {% endif %}
+                    {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.image) }}
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a href="{{ path('app_projet_list') }}" class="btn btn-outline-secondary">Back</a>
+                    {{ form_widget(form.save, {'attr': {'class': 'btn btn-primary px-4'}}) }}
+                </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
